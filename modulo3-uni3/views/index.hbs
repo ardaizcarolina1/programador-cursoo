@@ -27,24 +27,14 @@
 <section id="pizzas" class="container py-5">
     <h2 class="text-center mb-5">Nuestras Pizzas</h2>
     <div class="row">
+        {{#each pizzas}}
         <div class="col-md-4 mb-4">
-            <img src="/images/margherita.jpg" class="pizza-img" alt="Pizza Margherita">
-            <h4 class="mt-3">Margherita</h4>
-            <p>Tomate San Marzano, mozzarella, albahaca</p>
-            <p><strong>$8.500</strong></p>
+            <img src="/images/{{imagen}}" class="pizza-img" alt="Pizza {{nombre}}">
+            <h4 class="mt-3">{{nombre}}</h4>
+            <p>{{ingredientes}}</p>
+            <p><strong>${{precio}}</strong></p>
         </div>
-        <div class="col-md-4 mb-4">
-            <img src="/images/diavola.jpg" class="pizza-img" alt="Pizza Diavola">
-            <h4 class="mt-3">Diavola</h4>
-            <p>Salami picante, mozzarella, tomate San Marzano</p>
-            <p><strong>$9.000</strong></p>
-        </div>
-        <div class="col-md-4 mb-4">
-            <img src="/images/4formaggi.jpg" class="pizza-img" alt="Pizza Quattro Formaggi">
-            <h4 class="mt-3">Quattro Formaggi</h4>
-            <p>Mozzarella, gorgonzola, parmesano, provolone</p>
-            <p><strong>$10.200</strong></p>
-        </div>
+        {{/each}}
     </div>
 </section>
 

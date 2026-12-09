@@ -1,0 +1,29 @@
+<div class="container" style="margin:50px auto">
+    <div class="row">
+        <div class="col-6 offset-3">
+            <h4>Modificar la pizza</h4>
+    
+            <form method="post" action="/admin/novedades/modificar">
+                <input type="hidden" value="{{pizza.id}}" name="id">
+                <div class="form-group mb-3">
+                    <input type="text" placeholder="Nombre" value="{{pizza.nombre}}" class="form-control" name="nombre">
+                </div>
+                <div class="form-group mb-3">
+                    <input type="text" placeholder="Imagen" value="{{pizza.imagen}}" class="form-control" name="imagen">
+                </div>
+                <div class="form-group mb-3">
+                    <textarea placeholder="Ingredientes" class="form-control" name="ingredientes">{{pizza.ingredientes}}</textarea>
+                </div>
+                <div class="form-group mb-3">
+                    <input type="text" placeholder="Precio" value="{{pizza.precio}}" class="form-control" name="precio">
+                </div>
+                <button type="submit" class="btn btn-primary">Modificar</button>
+            </form>
+
+           {{#if error}}
+           <p> {{message}}</p>
+              {{/if}}
+           
+        </div>
+    </div>
+</div>
