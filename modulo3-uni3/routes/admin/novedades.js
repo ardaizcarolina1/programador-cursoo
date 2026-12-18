@@ -7,11 +7,14 @@ var cloudinary = require('cloudinary').v2;
 var uploader = util.promisify(cloudinary.uploader.upload);
 var destroy = util.promisify(cloudinary.uploader.destroy);
 
-
-// Listado
-// Listado
+// buscador
 router.get('/', async function (req, res, next) {
-    var novedades = await novedadesModel.getNovedades();
+    var novedades;
+    if (req.query.q === undefined) {
+        novedades = await novedadesModel.getNovedades();
+    } else {
+        novedades = await novedadesModel.buscarPizzas(req.query.q);
+    }
 
     novedades = novedades.map(novedad => {
         if (novedad.img_id && novedad.img_id.includes('.')) {
@@ -31,10 +34,11 @@ router.get('/', async function (req, res, next) {
     res.render('admin/novedades', {
         layout: 'admin/layout',
         usuario: req.session.nombre,
-        novedades
+        novedades,
+        is_search: req.query.q !== undefined,
+        q: req.query.q
     });
 });
-
 
 // Eliminar
 router.get('/eliminar/:id', async (req, res, next) => {
@@ -42,15 +46,16 @@ router.get('/eliminar/:id', async (req, res, next) => {
 
     let pizza = await novedadesModel.getPizzaById(id);
 
+    // solo se borra de Cloudinary si no es una foto local (margherita.jpg)
     if (pizza && pizza.img_id && !pizza.img_id.includes('.')) {
-        var resultado = await destroy(pizza.img_id);
-        console.log('destroy:', pizza.img_id, resultado);
+        await destroy(pizza.img_id);
     }
+
     await novedadesModel.deleteNovedadById(id);
     res.redirect('/admin/novedades');
 });
 
-// formulario de agregar
+// Mostrar formulario de agregar
 router.get('/agregar', function (req, res, next) {
     res.render('admin/agregar', { layout: 'admin/layout' });
 });
@@ -100,8 +105,7 @@ router.get('/modificar/:id', async (req, res, next) => {
     });
 });
 
-
-
+// Guardar los cambios
 router.post('/modificar', async (req, res, next) => {
     try {
         let img_id = req.body.img_original;

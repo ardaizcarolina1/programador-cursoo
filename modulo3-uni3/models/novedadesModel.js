@@ -29,6 +29,12 @@ async function insertPizza(obj) {
     }
 }
 
+async function buscarPizzas(q) {
+    var query = 'select * from pizzas where nombre like ? or ingredientes like ?';
+    var rows = await pool.query(query, ['%' + q + '%', '%' + q + '%']);
+    return rows;
+}
+
 async function getPizzaById(id) {
     var query = 'select * from pizzas where id = ?';
     var rows = await pool.query(query, [id]);
@@ -46,4 +52,4 @@ async function updatePizzaById(obj, id) {
     }
 }
 
-module.exports = { getNovedades, getPizzas, deleteNovedadById, insertPizza, getPizzaById, updatePizzaById }
+module.exports = { getNovedades, getPizzas, deleteNovedadById, insertPizza, buscarPizzas, getPizzaById, updatePizzaById }
